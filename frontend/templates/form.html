@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{% if action == 'add' %}Thêm{% else %}Sửa{% endif %} điện thoại - Mobile Store{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h1 class="h5 mb-0">{% if action == 'add' %}Thêm điện thoại mới{% else %}Sửa điện thoại{% endif %}</h1>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Tên</label>
+                        <input type="text" class="form-control" id="name" name="name"
+                               value="{{ phone.name if phone else '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="brand" class="form-label">Hãng</label>
+                        <input type="text" class="form-control" id="brand" name="brand"
+                               value="{{ phone.brand if phone else '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Giá (VNĐ)</label>
+                        <input type="number" class="form-control" id="price" name="price" min="0" step="1000"
+                               value="{{ phone.price if phone else '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="stock" class="form-label">Tồn kho</label>
+                        <input type="number" class="form-control" id="stock" name="stock" min="0"
+                               value="{{ phone.stock if phone else 0 }}" required>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Lưu</button>
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary">Hủy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
